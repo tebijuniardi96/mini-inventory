@@ -1,0 +1,6 @@
+- UI pakai shadcn/ui dari @/components/ui
+- Tambah: npx shadcn@latest add <nama>
+- Komponen fitur (barang, transaksi, dashboard) di src/features
+- Class pakai cn(), warna via tema
+- API lewat src/api/client.ts
+- Tombol aksi utama min. 44×44 px

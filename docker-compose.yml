@@ -1,0 +1,35 @@
+# Opsional: menjalankan frontend + backend di satu container development.
+# Database tetap SQLite (tidak ada service database); filenya disimpan di volume "db-data".
+#
+#   docker compose up        → http://localhost:5173 (API di http://localhost:3100/api)
+#   docker compose down      → berhenti (data tetap ada di volume)
+#   docker compose down -v   → berhenti dan HAPUS database
+
+services:
+  app:
+    image: node:24-bookworm-slim
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev"
+    ports:
+      - "3100:3100"
+      - "5173:5173"
+    environment:
+      NODE_ENV: development
+      PORT: "3100"
+      TZ: Asia/Jakarta
+      DATABASE_PATH: /data/mini_inventory.db
+      SESSION_SECRET: ${SESSION_SECRET:-dev-only-secret-ganti-di-env-minimal-32}
+      VITE_HOST: 0.0.0.0
+    volumes:
+      - .:/app
+      # node_modules milik container dipisah dari milik host (modul native better-sqlite3 beda OS)
+      - node-modules:/app/node_modules
+      - backend-node-modules:/app/backend/node_modules
+      - frontend-node-modules:/app/frontend/node_modules
+      - db-data:/data
+
+volumes:
+  node-modules:
+  backend-node-modules:
+  frontend-node-modules:
+  db-data:

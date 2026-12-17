@@ -1,0 +1,7 @@
+- Validasi input dengan Zod di route
+- Logika bisnis di src/services/
+- Stok selalu dihitung dari database (v_item_stock), jangan percaya nilai stok dari klien
+- Catat transaksi dalam db.transaction(...).immediate() (BEGIN IMMEDIATE/COMMIT); SQLite tidak punya SELECT ... FOR UPDATE
+- Query berparameter (? atau @nama), jangan rangkai string SQL
+- PRAGMA foreign_keys = ON di setiap koneksi
+- Ubah schema → update docs/erd.md
